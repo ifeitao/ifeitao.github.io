@@ -1,6 +1,6 @@
 # Site configuration
 baseURL = 'https://yifeitao.com'
-languageCode = 'zh-CN'
+locale = 'zh-CN'
 defaultContentLanguage = 'zh-cn'
 title = '易飞滔Todd ｜ 次生进化'
 theme = 'resound'
@@ -20,17 +20,17 @@ theme = 'resound'
 # Multi-language configuration
 [languages]
   [languages.zh-cn]
-    languageName = "中文"
+    label = "中文"
     weight = 1
   [languages.en]
-    languageName = "English"
+    label = "English"
     weight = 2
     title = 'Yifeitao ｜ Secondary Evolution'
     [languages.en.params]
       slogan = 'On creation, learning and investing'
       addition = '</br>Hold it in mind, and an echo will come'
   [languages.ja]
-    languageName = "日本語"
+    label = "日本語"
     weight = 3
     title = 'Yifeitao ｜ 次生進化'
     [languages.ja.params]
@@ -45,7 +45,7 @@ enableGitInfo = false
   slogan = '关注创造、学习与投资'
   author = 'yifeitao'
   logo = '/logo.png'
-  palette = 'secevo'
+  palette = 'inkandcoin'
   addition = '</br>念念不忘 必有回响'
   
   # Article expiration configuration
