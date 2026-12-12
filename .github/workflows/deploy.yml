@@ -31,7 +31,12 @@ jobs:
           extended: true
 
       - name: Setup Dart Sass
-        run: npm install -g sass@1.109.0
+        run: |
+          curl -sSL -o /tmp/dart-sass.tar.gz \
+            https://github.com/sass/dart-sass/releases/download/1.109.0/dart-sass-1.109.0-linux-x64.tar.gz
+          sudo tar -xzf /tmp/dart-sass.tar.gz -C /usr/local/lib
+          echo "/usr/local/lib/dart-sass" >> "$GITHUB_PATH"
+          /usr/local/lib/dart-sass/sass --version
 
       - name: Setup Pages
         id: pages
