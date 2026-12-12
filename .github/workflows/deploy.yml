@@ -27,8 +27,11 @@ jobs:
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: '0.152.2'
+          hugo-version: '0.172.1'
           extended: true
+
+      - name: Setup Dart Sass
+        run: npm install -g sass@1.109.0
 
       - name: Setup Pages
         id: pages
