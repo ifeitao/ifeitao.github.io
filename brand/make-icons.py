@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Regenerate the site's logo / favicon assets from the SecEvo Labs mark.
+"""Regenerate the site's logo / favicon assets from the Ink & Coin Studio mark.
 
   python3 brand/make-icons.py
 
-Sources sit next to this script (the same geometry as secevo.xyz's brand kit:
-three nested arcs, all openings at 315°, ember red dot — 200-unit canvas).
+Sources sit next to this script (the same geometry as inkandcoin.com's brand kit:
+coin ring, symmetric fountain-pen nib, brass breather core — 200-unit canvas).
 Outputs land in static/, which is served as-is by Hugo.
 
 Requirements: headless Google Chrome (rendering), Pillow (ICO assembly).
@@ -21,8 +21,8 @@ BRAND = os.path.dirname(os.path.abspath(__file__))
 STATIC = os.path.join(ROOT, "static")
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
-GREEN = "#1F4D3A"
-PAPER = "#F5F2EA"
+PRUSSIAN = "#1C3B57"
+PAPER = "#F6F3EC"
 
 
 def read(name):
@@ -82,9 +82,9 @@ def png_ico(paths, out):
 
 
 def main():
-    tile = read("icon-tile.svg")  # rounded green tile, three rings
-    mini = read("icon-tile-mini.svg")  # same tile, single ring: the ≤16px tier
-    disc = read("icon-disc.svg")  # full-bleed green disc, used for logo/app
+    tile = read("icon-tile.svg")  # rounded Prussian-ink tile, simple tier
+    mini = read("icon-tile-mini.svg")  # same tile, mini chevron tier: ≤16px
+    disc = read("icon-disc.svg")  # full-bleed Prussian-ink disc, used for logo/app
 
     # Favicons: the tile, transparent outside its rounded corners. 16px gets the
     # one-ring tier — three rings collapse into grey mush below ~20px.
