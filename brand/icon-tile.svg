@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
-  <title>墨水与硬币 Ink &amp; Coin · 图标</title>
+  <title>墨筹斋 The Ink &amp; Coin Study · 图标</title>
   <rect width="200" height="200" rx="44" fill="#1C3B57"/>
   <g transform="translate(100 100) scale(0.74)" fill="none" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="0" cy="0" r="84.0" stroke="#F6F3EC" stroke-width="10.0"/>
-    <path d="M -24 54 L -44 12 C -44 -14 -20 -38 0 -58 C 20 -38 44 -14 44 12 L 24 54" stroke="#F6F3EC" stroke-width="10.0"/>
-    <line x1="0" y1="-56" x2="0" y2="-12.0" stroke="#F6F3EC" stroke-width="7.5"/>
-    <circle cx="0" cy="8.0" r="17.0" fill="#D9A443" stroke="none"/>
+    <path d="M -46 -4 L 0 -44 L 46 -4" stroke="#F6F3EC" stroke-width="10.0"/>
+    <path d="M -46 40 Q -22 30 0 44 Q 22 30 46 40" stroke="#F6F3EC" stroke-width="10.0"/>
+    <circle cx="0" cy="6.0" r="15.5" fill="#D9A443" stroke="none"/>
   </g>
 </svg>

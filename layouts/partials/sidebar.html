@@ -1,0 +1,96 @@
+<!-- Target for toggling the sidebar `.sidebar-checkbox` is for regular
+     styles, `#sidebar-checkbox` for behavior. -->
+<input type="checkbox" class="sidebar-checkbox" id="sidebar-checkbox">
+
+<!-- Toggleable sidebar -->
+<div class="sidebar" id="sidebar">
+
+  <nav class="sidebar-nav">
+    {{ $currentPage := . }}
+    
+    <a class="sidebar-nav-item {{ if eq $currentPage.RelPermalink "/" }}active{{ end }}" href="{{ .Site.BaseURL }}">
+        {{ .Site.Params.nav.name }}
+    </a>
+
+    {{ range .Site.Params.nav.items }}
+      {{- $isExternal := or (strings.HasPrefix .url "http://") (strings.HasPrefix .url "https://") -}}
+      <a class="sidebar-nav-item {{ if and (not $isExternal) (eq $currentPage.RelPermalink .url) }}active{{ end }}" href="{{ if $isExternal }}{{ .url }}{{ else }}{{ .url | relURL }}{{ end }}"{{ if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end }}>
+          {{ .name }}{{ if $isExternal }} <span aria-hidden="true" style="opacity: 0.7; font-size: 0.85em;">↗</span>{{ end }}
+      </a>
+    {{ end }}
+
+    <!-- One row: light/dark, palette glyph, palette select. Icons only. -->
+    {{ $palettes := partial "palette-names.html" . }}
+    {{ $current := .Site.Params.palette | default "resound" }}
+    {{ if not (in $palettes $current) }}{{ $current = "resound" }}{{ end }}
+    {{ $themeLabel := i18n "toggleTheme" | default "Toggle dark mode" }}
+    {{ $paletteLabel := i18n "palette" | default "Palette" }}
+    {{/* Display names for the palette dropdown; a palette missing here shows its key. */}}
+    {{ $paletteLabels := dict "resound" "Resound" "inkandcoin" "Ink & Coin" "moss" "Moss" "eink" "E-ink" }}
+    <div class="sidebar-nav-item sidebar-controls">
+      <a class="sidebar-control" href="#" id="theme-toggle" role="button" aria-label="{{ $themeLabel }}" title="{{ $themeLabel }}">
+        <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+      </a>
+      <span class="sidebar-control sidebar-control-label" title="{{ $paletteLabel }}" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"></path>
+        </svg>
+      </span>
+      <select id="palette-select" class="sidebar-controls-select" aria-label="{{ $paletteLabel }}" title="{{ $paletteLabel }}">
+        {{ range $palettes }}
+        <option value="{{ . }}"{{ if eq . $current }} selected{{ end }}>{{ index $paletteLabels . | default . }}</option>
+        {{ end }}
+      </select>
+    </div>
+
+    <a class="sidebar-nav-item" href="#" onclick="document.getElementById('sidebar-checkbox').checked=false">{{ i18n "backToTop" }}</a>
+
+    {{ with .Site.Params.friends }}
+    <input type="checkbox" id="toggle-friends" style="display:none" checked>
+    <label for="toggle-friends"><a class="sidebar-nav-item">{{ i18n "friends" }}</a></label>
+    <div class="sidebar-friends">
+    {{ range $name, $url := . }}
+    <a class="sidebar-nav-item sidebar-nav-item-sub" href="{{ $url }}">{{ $name }}</a>
+    {{ end }}
+    </div>
+    {{ end }}
+    
+    <!-- RSS Feed -->
+    <a class="sidebar-nav-item" href="{{ .Site.BaseURL }}index.xml" target="_blank">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 5px;">
+        <path d="M4 11a9 9 0 0 1 9 9"></path>
+        <path d="M4 4a16 16 0 0 1 16 16"></path>
+        <circle cx="5" cy="19" r="1"></circle>
+      </svg>
+      {{ i18n "rss" }}
+    </a>
+    
+    <!-- Language picker: every site language, falling back to that language's home
+         when the current page has no translation. -->
+    {{ $page := . }}
+    {{ if gt (len hugo.Sites) 1 }}
+    <div class="language-switcher">
+      <select id="language-select" class="sidebar-controls-select language-select" aria-label="{{ i18n "language" | default "Language" }}">
+        {{- range $site := hugo.Sites }}
+          {{- $lang := $site.Language.Lang }}
+          {{- $href := $site.Home.RelPermalink }}
+          {{- range $page.AllTranslations }}
+            {{- if eq .Language.Lang $lang }}{{ $href = .RelPermalink }}{{ end }}
+          {{- end }}
+          <option value="{{ $href }}"{{ if eq $lang $page.Site.Language.Lang }} selected{{ end }}>{{ $site.Language.Label }}</option>
+        {{- end }}
+      </select>
+    </div>
+    {{ end }}
+  </nav>
+
+<p class="sidebar-item"> © 2006-{{ now.Format "2006" }} {{ .Site.Params.author }}. {{ .Site.Params.addition | safeHTML }}</p>
+
+</div>

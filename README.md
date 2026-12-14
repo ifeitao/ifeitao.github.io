@@ -1,6 +1,6 @@
 # 易飞滔的个人博客 | Todd's Personal Blog
 
-> **次生进化** - 记录思考，分享知识
+> **墨筹斋（The Ink & Coin Study）** - 记录思考，分享知识
 
 [![Hugo](https://img.shields.io/badge/Hugo-0.152.2-ff4088?style=flat-square&logo=hugo)](https://gohugo.io/)
 [![Theme](https://img.shields.io/badge/Theme-Resound-blue?style=flat-square)](https://github.com/ifeitao/hugo-theme-resound)

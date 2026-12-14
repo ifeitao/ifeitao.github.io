@@ -1,9 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
-  <title>墨水与硬币 Ink &amp; Coin · 小尺寸图标</title>
+  <title>墨筹斋 The Ink &amp; Coin Study · 小尺寸图标</title>
   <rect width="200" height="200" rx="44" fill="#1C3B57"/>
   <g transform="translate(100 100) scale(0.78)" fill="none" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="0" cy="0" r="84.0" stroke="#F6F3EC" stroke-width="13.5"/>
-    <path d="M 0 -54 L 44 18 M 0 -54 L -44 18" stroke="#F6F3EC" stroke-width="13.5"/>
-    <circle cx="0" cy="14.0" r="19.5" fill="#D9A443" stroke="none"/>
+    <path d="M -44 -4 L 0 -44 L 44 -4" stroke="#F6F3EC" stroke-width="13.5"/>
+    <line x1="-34" y1="42" x2="34" y2="42" stroke="#F6F3EC" stroke-width="13.5"/>
+    <circle cx="0" cy="10.0" r="18.0" fill="#D9A443" stroke="none"/>
   </g>
 </svg>

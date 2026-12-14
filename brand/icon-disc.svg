@@ -1,12 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
-  <title>墨水与硬币 Ink &amp; Coin · 圆章</title>
+  <title>墨筹斋 The Ink &amp; Coin Study · 圆章</title>
   <circle cx="100" cy="100" r="100" fill="#1C3B57"/>
   <!-- 棉纸白细描边：深色底上把圆章从背景里勾出来，浅色底上自然隐形 -->
   <circle cx="100" cy="100" r="98.6" fill="none" stroke="#F6F3EC" stroke-opacity="0.6" stroke-width="2.4"/>
   <g transform="translate(100 100) scale(0.70)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 币环：延续 Ink & Coin 工作室主标外环 -->
     <circle cx="0" cy="0" r="84.0" stroke="#F6F3EC" stroke-width="10.0"/>
-    <path d="M -24 54 L -44 12 C -44 -14 -20 -38 0 -58 C 20 -38 44 -14 44 12 L 24 54" stroke="#F6F3EC" stroke-width="10.0"/>
-    <line x1="0" y1="-56" x2="0" y2="-12.0" stroke="#F6F3EC" stroke-width="7.5"/>
-    <circle cx="0" cy="8.0" r="16.5" fill="#D9A443" stroke="none"/>
+    <!-- 斋檐：书斋屋脊 -->
+    <path d="M -46 -4 L 0 -44 L 46 -4" stroke="#F6F3EC" stroke-width="10.0"/>
+    <!-- 墨册：摊开的书页 -->
+    <path d="M -46 40 Q -22 30 0 44 Q 22 30 46 40" stroke="#F6F3EC" stroke-width="10.0"/>
+    <!-- 金筹：黄铜核心圆点 -->
+    <circle cx="0" cy="6.0" r="15.0" fill="#D9A443" stroke="none"/>
   </g>
 </svg>

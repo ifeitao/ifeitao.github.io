@@ -2,7 +2,7 @@
 baseURL = 'https://yifeitao.com'
 locale = 'zh-CN'
 defaultContentLanguage = 'zh-cn'
-title = '易飞滔Todd ｜ 次生进化'
+title = '易飞滔Todd ｜ 墨筹斋'
 theme = 'resound'
 
 # Output formats for search
@@ -25,14 +25,14 @@ theme = 'resound'
   [languages.en]
     label = "English"
     weight = 2
-    title = 'Yifeitao ｜ Secondary Evolution'
+    title = 'Yifeitao ｜ The Ink & Coin Study'
     [languages.en.params]
       slogan = 'On creation, learning and investing'
       addition = '</br>Hold it in mind, and an echo will come'
   [languages.ja]
     label = "日本語"
     weight = 3
-    title = 'Yifeitao ｜ 次生進化'
+    title = 'Yifeitao ｜ 墨籌斎'
     [languages.ja.params]
       slogan = '創造と学習と投資について'
       addition = '</br>思い続ければ、必ず響いてくる'
@@ -67,7 +67,7 @@ enableGitInfo = false
   
   # Navigation
   [params.nav]
-    name = '次生进化'
+    name = '墨筹斋'
     url = '/'
     [[params.nav.items]]
       name = '精选'
@@ -90,9 +90,12 @@ enableGitInfo = false
     [[params.nav.items]]
       name = '关于'
       url = '/about/'
+    [[params.nav.items]]
+      name = '墨水与硬币'
+      url = 'https://inkandcoin.com'
 
 [languages.zh-cn.params.nav]
-  name = '次生进化'
+  name = '墨筹斋'
   [[languages.zh-cn.params.nav.items]]
     name = '精选'
     url = '/featured/'
@@ -114,9 +117,12 @@ enableGitInfo = false
   [[languages.zh-cn.params.nav.items]]
     name = '关于'
     url = '/about/'
+  [[languages.zh-cn.params.nav.items]]
+    name = '墨水与硬币'
+    url = 'https://inkandcoin.com'
 
 [languages.en.params.nav]
-  name = 'Secondary Evolution'
+  name = 'The Ink & Coin Study'
   [[languages.en.params.nav.items]]
     name = 'Featured'
     url = '/en/featured/'
@@ -138,9 +144,12 @@ enableGitInfo = false
   [[languages.en.params.nav.items]]
     name = 'About'
     url = '/en/about/'
+  [[languages.en.params.nav.items]]
+    name = 'Ink & Coin'
+    url = 'https://inkandcoin.com'
 
 [languages.ja.params.nav]
-  name = '次生進化'
+  name = '墨籌斎'
   [[languages.ja.params.nav.items]]
     name = '特集'
     url = '/ja/featured/'
@@ -162,6 +171,9 @@ enableGitInfo = false
   [[languages.ja.params.nav.items]]
     name = 'このサイト'
     url = '/ja/about/'
+  [[languages.ja.params.nav.items]]
+    name = 'Ink & Coin'
+    url = 'https://inkandcoin.com'
 
 # Privacy configuration
 [privacy]

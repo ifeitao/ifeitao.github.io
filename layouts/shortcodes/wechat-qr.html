@@ -1,0 +1,157 @@
+{{- /* WeChat QR link with a popover anchored near the link.
+       Usage: {{< wechat-qr text="微信公众号" src="weixin.png" alt="微信公众号二维码" >}} */ -}}
+{{- $text := .Get "text" | default "微信公众号" -}}
+{{- $src := .Get "src" | default "weixin.png" -}}
+{{- $alt := .Get "alt" | default $text -}}
+{{- $url := $src -}}
+{{- with .Page.Resources.GetMatch $src -}}
+  {{- $url = .RelPermalink -}}
+{{- end -}}
+{{- $id := printf "wechat-qr-%d" .Ordinal -}}
+<span class="wechat-qr">
+  <a href="{{ $url }}" class="wechat-qr-trigger" data-wechat-qr="{{ $id }}" aria-haspopup="dialog" aria-expanded="false" aria-controls="{{ $id }}">{{ $text }}</a>
+  <span class="wechat-qr-popover" id="{{ $id }}" hidden role="dialog" aria-label="{{ $alt }}">
+    <img class="wechat-qr-image" src="{{ $url }}" alt="{{ $alt }}" decoding="async">
+  </span>
+</span>
+{{- if not (.Page.Store.Get "wechatQrAssets") -}}
+{{- .Page.Store.Set "wechatQrAssets" true -}}
+<style>
+.wechat-qr {
+  position: relative;
+}
+.wechat-qr-popover {
+  position: fixed;
+  z-index: 30;
+  display: block;
+  width: min(88vw, 380px);
+  padding: 8px;
+  margin: 0;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+  animation: wechat-qr-pop 0.16s ease-out;
+}
+.wechat-qr-popover[hidden] {
+  display: none;
+}
+.wechat-qr-popover::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: var(--wechat-qr-arrow, 24px);
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  transform: translateX(-50%) rotate(45deg);
+  box-shadow: -1px -1px 2px rgba(0, 0, 0, 0.06);
+}
+.wechat-qr-popover.is-above::before {
+  top: auto;
+  bottom: -6px;
+  box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.06);
+}
+.wechat-qr-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 40px);
+  margin: 0;
+  border-radius: 6px;
+  object-fit: contain;
+}
+@keyframes wechat-qr-pop {
+  from { opacity: 0; transform: translateY(4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wechat-qr-popover {
+    animation: none;
+  }
+}
+</style>
+<script>
+(function () {
+  if (window.__wechatQrReady) return;
+  window.__wechatQrReady = true;
+
+  var active = null;
+  var activeTrigger = null;
+  var GAP = 10;
+  var MARGIN = 12;
+
+  function place() {
+    if (!active || !activeTrigger) return;
+    var rect = activeTrigger.getBoundingClientRect();
+    active.style.visibility = 'hidden';
+    active.hidden = false;
+
+    var width = active.offsetWidth;
+    var height = active.offsetHeight;
+
+    var left = rect.left;
+    if (left + width > window.innerWidth - MARGIN) left = window.innerWidth - MARGIN - width;
+    if (left < MARGIN) left = MARGIN;
+
+    var top = rect.bottom + GAP;
+    var above = false;
+    if (top + height > window.innerHeight - MARGIN && rect.top - GAP - height >= MARGIN) {
+      top = rect.top - GAP - height;
+      above = true;
+    }
+    if (top < MARGIN) top = MARGIN;
+
+    var arrow = rect.left + rect.width / 2 - left;
+    arrow = Math.max(18, Math.min(width - 18, arrow));
+
+    active.classList.toggle('is-above', above);
+    active.style.left = Math.round(left) + 'px';
+    active.style.top = Math.round(top) + 'px';
+    active.style.setProperty('--wechat-qr-arrow', Math.round(arrow) + 'px');
+    active.style.visibility = '';
+  }
+
+  function close() {
+    if (!active) return;
+    active.hidden = true;
+    if (activeTrigger) activeTrigger.setAttribute('aria-expanded', 'false');
+    active = null;
+    activeTrigger = null;
+  }
+
+  function open(trigger, popover) {
+    close();
+    active = popover;
+    activeTrigger = trigger;
+    trigger.setAttribute('aria-expanded', 'true');
+    place();
+  }
+
+  document.addEventListener('click', function (event) {
+    var trigger = event.target.closest && event.target.closest('[data-wechat-qr]');
+    if (trigger) {
+      var popover = document.getElementById(trigger.getAttribute('data-wechat-qr'));
+      if (popover) {
+        event.preventDefault();
+        if (active === popover) {
+          close();
+        } else {
+          open(trigger, popover);
+        }
+      }
+      return;
+    }
+    if (active && !(event.target.closest && event.target.closest('.wechat-qr-popover'))) {
+      close();
+    }
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') close();
+  });
+
+  window.addEventListener('resize', place);
+  window.addEventListener('scroll', place, true);
+})();
+</script>
+{{- end -}}

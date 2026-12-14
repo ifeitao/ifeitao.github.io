@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Regenerate the site's logo / favicon assets from the Ink & Coin Studio mark.
+"""Regenerate the site's logo / favicon assets from The Ink & Coin Study (墨筹斋) mark.
 
   python3 brand/make-icons.py
 
-Sources sit next to this script (the same geometry as inkandcoin.com's brand kit:
-coin ring, symmetric fountain-pen nib, brass breather core — 200-unit canvas).
+Sources sit next to this script (sibling to inkandcoin.com's brand kit:
+coin ring, study roof, open book, brass tally core — 200-unit canvas).
 Outputs land in static/, which is served as-is by Hugo.
 
 Requirements: headless Google Chrome (rendering), Pillow (ICO assembly).
