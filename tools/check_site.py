@@ -6,6 +6,7 @@ Checks:
   * taxonomy term pages (/tags/<term>/, /categories/<term>/) are not empty
   * every JSON file (search indexes, etc.) parses
   * hreflang alternates are not duplicated on a page
+  * duplicate element IDs and <img> tags missing alt text
 
 Usage: python3 tools/check_site.py public --base-url https://example.org/
 """
@@ -34,9 +35,15 @@ class PageParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.links: list[tuple[str, str, str]] = []
         self.hreflangs: list[str] = []
+        self.ids: list[tuple[str, str]] = []
+        self.missing_alt = 0
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if attrs.get("id"):
+            self.ids.append((tag, attrs["id"]))
+        if tag == "img" and "alt" not in attrs:
+            self.missing_alt += 1
         for attr in ("href", "src"):
             value = attrs.get(attr)
             if value:
@@ -116,6 +123,14 @@ def check_links(public: str, html_files: list[str], base_url: str) -> tuple[list
             if lang in seen_langs:
                 errors.append(f"{rel}: duplicate hreflang={lang}")
             seen_langs.add(lang)
+
+        seen_ids: set[str] = set()
+        for tag, element_id in parser.ids:
+            if element_id in seen_ids:
+                errors.append(f"{rel}: duplicate id={element_id!r} on <{tag}>")
+            seen_ids.add(element_id)
+        if parser.missing_alt:
+            errors.append(f"{rel}: {parser.missing_alt} <img> tag(s) missing alt attribute")
 
         current = page_url_path(rel)
         for tag, attr, raw in parser.links:

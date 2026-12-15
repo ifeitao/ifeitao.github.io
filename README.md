@@ -39,6 +39,13 @@ hugo --minify
 python3 tools/check_site.py public --base-url https://yifeitao.com/
 ```
 
+## 🔍 搜索收录与部署
+
+- 站点构建后输出 `/feed.json`（JSON Feed 1.1）与 RSS，并在 head 中声明自动发现链接
+- 部署到 GitHub Pages 后，`deploy.yml` 会调用 `tools/indexnow.py` 自动把 sitemap 中的 URL 推送给 IndexNow（Bing 等）；密钥文件位于 `static/<key>.txt`
+- 安全相关响应头由主题的 `static/_headers` 提供（在支持该文件的平台上生效）；GitHub Pages 无法自定义响应头，因此 `hugo.toml` 中配置了 `content_security_policy`，在页面中输出 CSP meta 标签
+- 外部链接可通过 `python3 tools/check_external_links.py public` 手动巡检
+
 ## 📝 内容许可
 
 - **博客内容**（`content/` 目录下的文章）: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh)

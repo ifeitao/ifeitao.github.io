@@ -70,3 +70,14 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Submit new URLs to IndexNow
+        continue-on-error: true
+        run: |
+          KEY=$(basename "$(ls static/[0-9a-f]*.txt | head -1)" .txt)
+          python3 tools/indexnow.py --base-url "https://yifeitao.com/" --key "$KEY" --key-file "static/${KEY}.txt"
