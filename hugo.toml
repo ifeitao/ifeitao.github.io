@@ -4,10 +4,11 @@ locale = 'zh-CN'
 defaultContentLanguage = 'zh-cn'
 title = '易飞滔Todd ｜ 墨筹斋'
 theme = 'resound'
+enableRobotsTXT = true
 
 # Output formats for search
 [outputs]
-  home = ["HTML", "RSS", "JSON"]
+  home = ["HTML", "RSS", "JSON", "LLMS", "LLMSFull"]
 
 # Syntax highlighting: let the theme's stylesheets paint code (assets/css/_syntax.scss
 # for day, _dark.scss for night) instead of Hugo's inline Monokai. Inline styles win
@@ -24,17 +25,21 @@ theme = 'resound'
     weight = 1
   [languages.en]
     label = "English"
+    locale = 'en-US'
     weight = 2
     title = 'Yifeitao ｜ The Ink & Coin Study'
     [languages.en.params]
       slogan = 'On creation, learning and investing'
+      description = 'Yifeitao’s personal blog on value investing, learning science and artificial intelligence.'
       addition = 'Hold it in mind, and an echo will come'
   [languages.ja]
     label = "日本語"
+    locale = 'ja-JP'
     weight = 3
     title = 'Yifeitao ｜ 墨籌斎'
     [languages.ja.params]
       slogan = '創造と学習と投資について'
+      description = '易飛滔の個人ブログ。価値投資、学習科学、人工知能についての記録。'
       addition = '思い続ければ、必ず響いてくる'
 
 # Enable Git info
@@ -43,7 +48,19 @@ enableGitInfo = false
 # Site params
 [params]
   slogan = '关注创造、学习与投资'
+  description = '易飞滔的个人博客，记录思考、分享知识，关注价值投资、学习科学与人工智能。'
   author = 'yifeitao'
+  author_url = 'https://yifeitao.com/about/'
+  author_same_as = [
+    'https://inkandcoin.com/',
+    'https://github.com/ifeitao',
+    'https://twitter.com/ifeitao',
+    'https://weibo.com/u/1646113497',
+    'https://www.douban.com/people/yisha7/',
+    'https://www.zhihu.com/people/yifeitao',
+    'https://xueqiu.com/u/2551471836',
+  ]
+  twitter_site = '@ifeitao'
   logo = '/logo.png'
   palette = 'inkandcoin'
   sidebar_position = 'left'

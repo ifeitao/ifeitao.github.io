@@ -18,6 +18,7 @@ import os
 import posixpath
 import re
 import sys
+import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from urllib.parse import unquote, urljoin, urlsplit
 
@@ -186,6 +187,40 @@ def check_json(public: str) -> tuple[list[str], int]:
     return errors, count
 
 
+def check_jsonld(public: str, html_files: list[str]) -> tuple[list[str], int]:
+    errors: list[str] = []
+    count = 0
+    pattern = re.compile(r'<script[^>]*type=(?:"application/ld\+json"|application/ld\+json)[^>]*>(.*?)</script>', re.S | re.I)
+    for rel in html_files:
+        full = os.path.join(public, rel)
+        with open(full, encoding="utf-8", errors="replace") as fh:
+            html = fh.read()
+        for match in pattern.finditer(html):
+            count += 1
+            try:
+                json.loads(match.group(1))
+            except Exception as exc:
+                errors.append(f"{rel}: invalid JSON-LD: {exc}")
+    return errors, count
+
+
+def check_xml(public: str) -> tuple[list[str], int]:
+    errors: list[str] = []
+    count = 0
+    for root, _dirs, files in os.walk(public):
+        for name in files:
+            if not name.endswith(".xml"):
+                continue
+            full = os.path.join(root, name)
+            rel = os.path.relpath(full, public)
+            count += 1
+            try:
+                ET.parse(full)
+            except Exception as exc:
+                errors.append(f"{rel}: invalid XML: {exc}")
+    return errors, count
+
+
 def main() -> int:
     argp = argparse.ArgumentParser(description=__doc__)
     argp.add_argument("public", help="path to the built public/ directory")
@@ -208,10 +243,12 @@ def main() -> int:
     link_errors, link_count = check_links(public, html_files, args.base_url)
     term_errors = check_term_pages(public, html_files)
     json_errors, json_count = check_json(public)
-    errors = link_errors + term_errors + json_errors
+    jsonld_errors, jsonld_count = check_jsonld(public, html_files)
+    xml_errors, xml_count = check_xml(public)
+    errors = link_errors + term_errors + json_errors + jsonld_errors + xml_errors
 
     print(f"check_site: {len(html_files)} HTML pages, {link_count} internal links, "
-          f"{json_count} JSON files")
+          f"{json_count} JSON files, {jsonld_count} JSON-LD blocks, {xml_count} XML files")
     if errors:
         for err in errors[:60]:
             print(f"  ERROR {err}", file=sys.stderr)
