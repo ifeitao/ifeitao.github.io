@@ -65,35 +65,6 @@ enableGitInfo = false
     category_id = 'DIC_kwDOJ7ttv84CwgeT'
     mapping = 'pathname'
     lang = 'zh-CN'
-  
-  # Navigation
-  [params.nav]
-    name = '墨筹斋'
-    url = '/'
-    [[params.nav.items]]
-      name = '精选'
-      url = '/featured/'
-    [[params.nav.items]]
-      name = '归档'
-      url = '/archive/'
-    [[params.nav.items]]
-      name = '分类'
-      url = '/categories/'
-    [[params.nav.items]]
-      name = '标签'
-      url = '/tags/'
-    [[params.nav.items]]
-      name = '搜索'
-      url = '/search/'
-    [[params.nav.items]]
-      name = '演示'
-      url = '/slides/'
-    [[params.nav.items]]
-      name = '关于'
-      url = '/about/'
-    [[params.nav.items]]
-      name = '墨水与硬币'
-      url = 'https://inkandcoin.com'
 
 [languages.zh-cn.params.nav]
   name = '墨筹斋'

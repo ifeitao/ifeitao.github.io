@@ -2,7 +2,7 @@
 
 > **墨筹斋（The Ink & Coin Study）** - 记录思考，分享知识
 
-[![Hugo](https://img.shields.io/badge/Hugo-0.152.2-ff4088?style=flat-square&logo=hugo)](https://gohugo.io/)
+[![Hugo](https://img.shields.io/badge/Hugo-0.172.1-ff4088?style=flat-square&logo=hugo)](https://gohugo.io/)
 [![Theme](https://img.shields.io/badge/Theme-Resound-blue?style=flat-square)](https://github.com/ifeitao/hugo-theme-resound)
 [![License](https://img.shields.io/badge/License-CC--BY--4.0-green?style=flat-square)](LICENSE)
 
@@ -34,6 +34,9 @@ hugo server -D
 
 # 构建静态文件
 hugo --minify
+
+# 校验构建结果（内部链接、term 页、JSON、hreflang）
+python3 tools/check_site.py public --base-url https://yifeitao.com/
 ```
 
 ## 📝 内容许可
