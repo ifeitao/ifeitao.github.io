@@ -100,9 +100,6 @@ enableGitInfo = false
     name = '标签'
     url = '/tags/'
   [[languages.zh-cn.params.nav.items]]
-    name = '搜索'
-    url = '/search/'
-  [[languages.zh-cn.params.nav.items]]
     name = '演示'
     url = '/slides/'
   [[languages.zh-cn.params.nav.items]]
@@ -127,9 +124,6 @@ enableGitInfo = false
     name = 'Tags'
     url = '/en/tags/'
   [[languages.en.params.nav.items]]
-    name = 'Search'
-    url = '/en/search/'
-  [[languages.en.params.nav.items]]
     name = 'Slides'
     url = '/en/slides/'
   [[languages.en.params.nav.items]]
@@ -153,9 +147,6 @@ enableGitInfo = false
   [[languages.ja.params.nav.items]]
     name = 'タグ'
     url = '/ja/tags/'
-  [[languages.ja.params.nav.items]]
-    name = '検索'
-    url = '/ja/search/'
   [[languages.ja.params.nav.items]]
     name = 'スライド'
     url = '/ja/slides/'
