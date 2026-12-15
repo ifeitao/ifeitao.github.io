@@ -28,14 +28,14 @@ theme = 'resound'
     title = 'Yifeitao ｜ The Ink & Coin Study'
     [languages.en.params]
       slogan = 'On creation, learning and investing'
-      addition = '</br>Hold it in mind, and an echo will come'
+      addition = 'Hold it in mind, and an echo will come'
   [languages.ja]
     label = "日本語"
     weight = 3
     title = 'Yifeitao ｜ 墨籌斎'
     [languages.ja.params]
       slogan = '創造と学習と投資について'
-      addition = '</br>思い続ければ、必ず響いてくる'
+      addition = '思い続ければ、必ず響いてくる'
 
 # Enable Git info
 enableGitInfo = false
@@ -46,7 +46,8 @@ enableGitInfo = false
   author = 'yifeitao'
   logo = '/logo.png'
   palette = 'inkandcoin'
-  addition = '</br>念念不忘 必有回响'
+  sidebar_position = 'left'
+  addition = '念念不忘 必有回响'
   
   # Article expiration configuration
   expire_days = 365
