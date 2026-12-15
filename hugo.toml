@@ -53,6 +53,11 @@ enableGitInfo = false
   
   # Comments
   comments_provider = 'giscus'
+
+  # Analytics
+  analytics_provider = 'google'
+  google_analytics = 'G-NSGZR3ZT9N'
+
   [params.giscus]
     repo = 'ifeitao/ifeitao.github.io'
     repo_id = 'R_kgDOJ7ttvw'
@@ -60,10 +65,6 @@ enableGitInfo = false
     category_id = 'DIC_kwDOJ7ttv84CwgeT'
     mapping = 'pathname'
     lang = 'zh-CN'
-  
-  # Analytics
-  analytics_provider = 'google'
-  google_analytics = 'G-NSGZR3ZT9N'
   
   # Navigation
   [params.nav]
