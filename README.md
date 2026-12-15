@@ -16,7 +16,7 @@
 - **主题**: [Resound](https://github.com/ifeitao/hugo-theme-resound)
 - **部署**: GitHub Pages
 - **评论系统**: [Giscus](https://giscus.app/)
-- **字体**: [霞鹜文楷](https://github.com/lxgw/LxgwWenKai)
+- **字体**: 默认系统字体，可按页面切换霞鹜文楷、思源宋体、霞鹜新晰黑、得意黑标题与 JetBrains Mono / 霞鹜文楷 Mono 代码字体
 
 
 ## 🛠️ 本地开发
